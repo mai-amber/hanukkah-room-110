@@ -14,7 +14,12 @@
 <meta property="og:image:height" content="800">
 <meta property="og:image:alt" content="The desk rows and Hanukkah table in the 3D lab">
 <title>Hanukkah in Room 110</title>
-<script>location.replace("Play/" + location.search + location.hash);</script>
+<script>
+const player = new URL("Play/", location.href);
+player.search = location.search;
+if (location.hash !== "#room-table") player.hash = location.hash;
+location.replace(player.href);
+</script>
 </head>
 <body><noscript><a href="Play/">Room 110</a></noscript></body>
 </html>
