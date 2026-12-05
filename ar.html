@@ -1,46 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3eddf">
-  <meta name="description" content="Place the holiday table or Room 110 in your space.">
-  <title>Happy Hanukkah from the Spatial Reality Lab</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="vendor/model-viewer-4.3.1.min.js"></script>
-  <script src="quicklook.js" defer></script>
-  <script src="viewer.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Hanukkah from the Spatial Reality Lab</title>
+<link rel="canonical" href="https://mai-amber.github.io/happy-hanukkah-from-the-spatial-reality-lab/ar.html">
+<meta property="og:title" content="Happy Hanukkah from the Spatial Reality Lab">
+<meta property="og:description" content="Walk through the lab, spin a dreidel, light the candles, and squeeze a sufganiyah.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mai-amber.github.io/happy-hanukkah-from-the-spatial-reality-lab/">
+<meta property="og:image" content="https://mai-amber.github.io/happy-hanukkah-from-the-spatial-reality-lab/poster.jpg">
+<meta property="og:image:alt" content="The desk rows and Hanukkah table in the 3D lab">
+<script>
+const destination = new URL("https://mai-amber.github.io/happy-hanukkah-from-the-spatial-reality-lab/ar.html");
+destination.search = location.search;
+if (location.hash !== "#room-table") destination.hash = location.hash;
+location.replace(destination.href);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://mai-amber.github.io/happy-hanukkah-from-the-spatial-reality-lab/ar.html"></noscript>
 </head>
-<body>
-  <main>
-    <header><h1>Room 110</h1><a class="back-link" href="Play/" aria-label="Back to Unity" title="Back to Unity">↩</a></header>
-    <model-viewer id="model" src="models/table-8.glb" ios-src="models/table-8.usdz"
-      alt="A brass hanukkiah and sufganiyot on the lab holiday table" poster="table-poster.jpg"
-      camera-controls touch-action="none" interaction-prompt="none"
-      camera-target="0m 0.75m 0m" camera-orbit="-9deg 77deg 3.35m" field-of-view="40deg" min-camera-orbit="auto 10deg 0.65m"
-      max-camera-orbit="auto 88deg 14m" shadow-intensity=".6" shadow-softness=".9"
-      exposure="1.05" environment-image="neutral" ar ar-placement="floor"
-      ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" xr-environment>
-      <span slot="ar-button" hidden></span>
-    </model-viewer>
-    <section aria-label="Room and candle controls">
-      <div class="controls">
-        <select id="setting" aria-label="Choose a display">
-          <option value="table">Holiday table</option>
-          <option value="night">Full room</option>
-        </select>
-        <div class="picker" role="group" aria-label="Choose a night of Hanukkah">
-          <span>Night</span>
-          <button id="previous" class="step" aria-label="Previous night">−</button>
-          <output id="number" aria-live="polite" aria-label="Selected night">8</output>
-          <button id="next" class="step" aria-label="Next night" disabled>+</button>
-        </div>
-        <button id="place" hidden>Place in AR</button>
-      </div>
-      <p id="status" role="status">Loading…</p>
-      <a id="quicklook" href="models/table-8.usdz" rel="ar" aria-label="Open in AR" hidden><img src="table-poster.jpg" alt=""></a>
-      <noscript>Open the <a href="models/table-8.usdz">eighth-night model</a> on an iPhone or iPad.</noscript>
-    </section>
-  </main>
-</body>
+<body><a href="https://mai-amber.github.io/happy-hanukkah-from-the-spatial-reality-lab/ar.html">Happy Hanukkah from the Spatial Reality Lab</a></body>
 </html>
