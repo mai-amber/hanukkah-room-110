@@ -1,4 +1,4 @@
-# Hanukkah in Room 110
+# Happy Hanukkah from the Spatial Reality Lab
 
 [Play in your browser](https://mai-amber.github.io/hanukkah-room-110/)
 
