@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#192e30">
+<meta name="description" content="Walk through the lab, spin a dreidel, light the candles, and squeeze a sufganiyah.">
+<meta property="og:title" content="Hanukkah in Room 110">
+<meta property="og:description" content="Walk through the lab, spin a dreidel, light the candles, and squeeze a sufganiyah.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mai-amber.github.io/hanukkah-room-110/">
+<meta property="og:image" content="https://mai-amber.github.io/hanukkah-room-110/poster.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="The desk rows and Hanukkah table in the 3D lab">
+<title>Hanukkah in Room 110</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#16272b}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#172b2e;color:#fff5df;font:16px system-ui,sans-serif}
+#load[hidden]{display:none}progress{accent-color:#e6be7b;width:160px;justify-self:center}#load p{max-width:28em;margin:0;padding:0 16px}
+#place{position:absolute;z-index:1;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border-radius:24px;background:rgba(22,40,44,.84);color:#fff5df;text-decoration:none;font:500 14px system-ui,sans-serif;touch-action:manipulation}
+#place[hidden]{display:none}#place img{width:18px;height:18px}#place::after{content:attr(aria-label)}#load{z-index:2}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="0" aria-label="Tap the floor to walk. Tap the footsteps to stand at the table. Drag to look. Flick a dreidel. Guide the shamash flame to a wick. Press a pastry to squeeze it. Drag to lift it and let go to drop it."></canvas>
+<a id="place" href="../ar.html" aria-label="Place in your room" hidden><img src="../ar-cube.png" alt=""></a>
+<script src="../quicklook.js"></script>
+<script src="../placement.js"></script>
+<div id="load" role="status"><progress max="1" aria-label="Loading the Unity room"></progress></div>
+<script src="Build/c73752bbffbc1f35ad82105579dd6d23.loader.js"></script>
+<script>
+const canvas=document.getElementById('unity-canvas'), load=document.getElementById('load');
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+createUnityInstance(canvas,{
+  dataUrl:'Build/05389199f2f2d771fec973e02fd380c4.data.unityweb',frameworkUrl:'Build/c236acfbe24d81f4e2c4a9f94c7007db.framework.js.unityweb',codeUrl:'Build/c6022645dddc82ce25306c77d2be559b.wasm.unityweb',
+  streamingAssetsUrl:'StreamingAssets',companyName:"Spatial Reality Lab",productName:"Hanukkah in Room 110",
+  productVersion:"1.11",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)
+},p=>{load.querySelector('progress').value=p}).then(()=>{load.hidden=true;canvas.focus({preventScroll:true})}).catch(error=>{
+  load.querySelector('progress').remove();const info=document.createElement('p');
+  info.textContent='The 3D room could not start. Open this page in a browser with WebGL 2 enabled, then reload.';
+  load.append(info);console.error(error);
+});
+</script>
+</body></html>

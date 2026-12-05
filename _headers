@@ -1,0 +1,13 @@
+/models/*.usdz
+  Content-Type: model/vnd.usdz+zip
+  Cache-Control: no-cache
+
+/models/*.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: no-cache
+
+/Play/index.html
+  Cache-Control: no-cache
+
+/Play/Build/*
+  Cache-Control: public, max-age=31536000, immutable
