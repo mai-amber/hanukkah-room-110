@@ -29,24 +29,40 @@ window.addEventListener("hashchange", openAtEntrance);
 canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
 #load{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#172b2e;color:#fff5df;font:16px system-ui,sans-serif}
 #load[hidden]{display:none}progress{accent-color:#e6be7b;width:160px;justify-self:center}#load p{max-width:28em;margin:0;padding:0 16px}
-#place{position:absolute;z-index:1;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border-radius:24px;background:rgba(22,40,44,.84);color:#fff5df;text-decoration:none;font:500 14px system-ui,sans-serif;touch-action:manipulation}
-#place[hidden]{display:none}#place img{width:18px;height:18px}#place::after{content:attr(aria-label)}#load{z-index:2}
+#web-actions{position:absolute;z-index:1;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+#place,#motion-look{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:24px;background:rgba(22,40,44,.84);color:#fff5df;font:500 14px system-ui,sans-serif;touch-action:manipulation;pointer-events:auto}
+#place{gap:7px;padding:0 13px;text-decoration:none}#place img{width:18px;height:18px}#place::after{content:attr(aria-label)}
+#motion-look{width:44px;padding:0;cursor:pointer}#motion-look[aria-pressed="true"]{color:#f5d799;box-shadow:inset 0 0 0 1.5px currentColor}
+#motion-look:focus-visible{outline:2px solid #fff5df;outline-offset:2px}
+#motion-note{position:absolute;left:0;top:100%;width:max-content;max-width:74vw;margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#192e30;color:#fff5df;font:14px system-ui,sans-serif}
+#web-actions [hidden],#place[hidden] ~ *{display:none}#load{z-index:2}
+@media(max-width:370px){#web-actions{flex-direction:column}}
 </style>
 </head>
 <body>
-<canvas id="unity-canvas" tabindex="0" aria-label="Tap the floor to walk down the aisle. Drag to look. Tap the footsteps to walk up to the table. Flick a dreidel. Guide the shamash flame to a wick. Press a pastry to squeeze it. Drag to lift it and let go to drop it."></canvas>
-<a id="place" href="../ar.html" aria-label="Place in your room" hidden><img src="../ar-cube.png" alt=""></a>
+<canvas id="unity-canvas" tabindex="0" aria-label="Tap the floor to walk down the aisle. Turn your phone or drag to look. Tap the footsteps to walk up to the table. Flick a dreidel. Guide the shamash flame to a wick. Press a pastry to squeeze it. Drag to lift it and let go to drop it."></canvas>
+<div id="web-actions">
+  <a id="place" href="../ar.html" aria-label="Place in your room" hidden><img src="../ar-cube.png" alt=""></a>
+  <button id="motion-look" type="button" aria-label="Motion look" aria-pressed="false" hidden>
+    <svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <g transform="rotate(15 14 14)"><rect x="8.5" y="4.5" width="11" height="19" rx="2.8"/><path d="M12.5 20.5h3"/></g>
+      <path d="M5.7 5.7a11.8 11.8 0 0 0-2.5 8.7M22.3 22.3a11.8 11.8 0 0 0 2.5-8.7"/>
+    </svg>
+  </button>
+  <p id="motion-note" role="status" hidden></p>
+</div>
+<script src="motion-look.js"></script>
 <script src="../quicklook.js"></script>
 <script src="../placement.js"></script>
 <div id="load" role="status"><progress max="1" aria-label="Loading the Unity room"></progress></div>
-<script src="Build/c73752bbffbc1f35ad82105579dd6d23.loader.js"></script>
+<script src="Build/7fcca7c5eef8ce22f2331794a377c10d.loader.js"></script>
 <script>
 const canvas=document.getElementById('unity-canvas'), load=document.getElementById('load');
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 createUnityInstance(canvas,{
-  dataUrl:'Build/05389199f2f2d771fec973e02fd380c4.data.unityweb',frameworkUrl:'Build/c236acfbe24d81f4e2c4a9f94c7007db.framework.js.unityweb',codeUrl:'Build/c6022645dddc82ce25306c77d2be559b.wasm.unityweb',
+  dataUrl:'Build/85815ae241f5a7009a84c12f18e44486.data.unityweb',frameworkUrl:'Build/07513f2ff12923c4505b013127c903ec.framework.js.unityweb',codeUrl:'Build/dd028e5e11d73d41126e2193f883a126.wasm.unityweb',
   streamingAssetsUrl:'StreamingAssets',companyName:"Spatial Reality Lab",productName:"Hanukkah in Room 110",
-  productVersion:"1.11",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)
+  productVersion:"1.12",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)
 },p=>{load.querySelector('progress').value=p}).then(()=>{load.hidden=true;canvas.focus({preventScroll:true})}).catch(error=>{
   load.querySelector('progress').remove();const info=document.createElement('p');
   info.textContent='The 3D room could not start. Open this page in a browser with WebGL 2 enabled, then reload.';
